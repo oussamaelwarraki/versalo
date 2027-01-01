@@ -8,10 +8,13 @@ const price = new Intl.NumberFormat("en-US", {
 }).format(plan.price);
 ---
 
-<form id="signup" data-plan={plan.id} aria-label="Demo signup" novalidate>
+<form id="signup" aria-label="Demo signup" novalidate>
   <div class="price">
-    <strong>{plan.id[0].toUpperCase() + plan.id.slice(1)}</strong>
-    <span>{price}/month</span>
+    <div class="tier">
+      <div class="symbol"><Icon name="bolt" /></div>
+      <strong>{plan.id[0].toUpperCase() + plan.id.slice(1)}</strong>
+    </div>
+    <span><b>{price}</b>/month</span>
   </div>
   <div class="fields">
     <div>
@@ -46,78 +49,102 @@ const price = new Intl.NumberFormat("en-US", {
   <p role="status">Demo only. Use sample details. Nothing is sent.</p>
   <noscript>Please enable JavaScript to try the form.</noscript>
 </form>
-<script>
-  declare global {
-    interface Window {
-      dataLayer?: unknown[];
+<script is:inline>
+  {
+    const form = document.querySelector("#signup");
+    const inputs = [...form.querySelectorAll("input")];
+    const button = form.querySelector("button");
+    let complete = false;
+    function setError(input, message) {
+      document.getElementById(input.id + "-error").textContent = message;
+      input.setAttribute("aria-invalid", String(Boolean(message)));
     }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (complete) return;
+      for (const field of inputs) {
+        field.value = field.value.trim();
+        setError(
+          field,
+          field.validity.valid
+            ? ""
+            : field.type === "email"
+              ? "Enter a valid email address."
+              : "Enter your name.",
+        );
+      }
+      const firstInvalid = inputs.find((field) => !field.validity.valid);
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      complete = true;
+      button.disabled = true;
+      inputs.forEach((input) => (input.readOnly = true));
+      button.textContent = "Completed";
+      form.querySelector("[role=status]").textContent =
+        "Success! Demo signup complete. No data was sent.";
+      if (window.dataLayer === undefined) window.dataLayer = [];
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({event: "generate_lead", plan: "starter"})
+      }
+    });
+    inputs.forEach((input) => {
+      input.addEventListener("input", () => setError(input, ""));
+      input.disabled = false;
+    });
+    button.disabled = false;
   }
-  const form = document.querySelector<HTMLFormElement>("#signup")!;
-  const inputs = [...form.querySelectorAll("input")];
-  const button = form.querySelector("button")!;
-  let complete = false;
-  function setError(input: HTMLInputElement, message: string) {
-    document.getElementById(input.id + "-error")!.textContent = message;
-    input.setAttribute("aria-invalid", String(Boolean(message)));
-  }
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (complete) return;
-    for (const field of inputs) {
-      field.value = field.value.trim();
-      setError(
-        field,
-        field.validity.valid
-          ? ""
-          : field.type === "email"
-            ? "Enter a valid email address."
-            : "Enter your name.",
-      );
-    }
-    const firstInvalid = inputs.find((field) => !field.validity.valid);
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
-    complete = true;
-    button.disabled = true;
-    inputs.forEach((input) => (input.readOnly = true));
-    button.textContent = "Completed";
-    form.querySelector("[role=status]")!.textContent =
-      "Success! Demo signup complete. No data was sent.";
-    if (window.dataLayer === undefined) window.dataLayer = [];
-    if (Array.isArray(window.dataLayer))
-      window.dataLayer.push({
-        event: "generate_lead",
-        plan: form.dataset.plan,
-      });
-  });
-  inputs.forEach((input) => {
-    input.addEventListener("input", () => setError(input, ""));
-    input.disabled = false;
-  });
-  button.disabled = false;
 </script>
 <style>
   form {
     scroll-margin: 2rem;
-    max-width: 490px;
-    margin-top: 28px;
+    --inset: clamp(16px, 2vw, 24px);
+    max-width: 510px;
+    margin-top: 26px;
+    padding: 0 var(--inset) 18px;
+    background: white;
+    border: 1px solid #c8daf3;
+    border-radius: 20px;
+    box-shadow: 0 12px 32px #183a7110, 0 2px 6px #183a7108;
   }
-  .price {
+  .price, .tier, .symbol {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 18px;
-    letter-spacing: -0.035em;
-    font-weight: 650;
   }
-  strong {
-    font-size: 14px;
-    color: var(--blue);
-    border-radius: 8px;
-    padding: 6px 11px;
-    background: var(--sky);
+  .price {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 17px var(--inset);
+    margin-inline: calc(-1 * var(--inset));
+    border-radius: 19px 19px 0 0;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(110deg, var(--sky), #f8fbff);
+  }
+  .tier {
+    gap: 10px;
+    font-size: 20px;
+    letter-spacing: -0.035em;
+  }
+  .symbol {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--blue);
+    color: white;
+  }
+  .price span {
+    font-size: 15px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .price b {
+    font-size: 30px;
+    color: var(--ink);
+    letter-spacing: -0.05em;
+    margin-right: 3px;
   }
   .fields {
     display: grid;
@@ -196,11 +223,18 @@ const price = new Intl.NumberFormat("en-US", {
     form {
       margin: 24px auto 0;
     }
-    .price {
-      justify-content: center;
-    }
   }
   @media (max-width: 520px) {
+    .price {
+      padding-block: 13px;
+    }
+    .price b {
+      font-size: 26px;
+    }
+    .tier {
+      font-size: 18px;
+      gap: 7px;
+    }
     .fields {
       grid-template-columns: 1fr;
       margin-top: 16px;
