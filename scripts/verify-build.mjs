@@ -26,3 +26,14 @@ console.log("Verified landing page, canonical URL and sharing metadata.");
 for (const asset of ["mark.svg", "linen.svg"]) {
   assert.ok(html.includes(`"${base}${asset}"`), `Missing ${asset} at ${base}`);
 }
+
+// A single page should stay within 16 KiB of uncompressed CSS, inline or linked.
+const inline = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)];
+let cssBytes = inline.reduce((sum, match) => sum + Buffer.byteLength(match[1]), 0);
+for (const [tag] of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)) {
+  const href = tag.match(/href="([^"]+)"/)?.[1];
+  assert.ok(href?.startsWith(base), "Expected a local stylesheet under the site base");
+  cssBytes += readFileSync("dist/" + href.slice(base.length)).length;
+}
+assert.ok(cssBytes > 0 && cssBytes <= 16 * 1024, `Review CSS size: ${cssBytes} bytes`);
+console.log(`CSS: ${cssBytes} bytes`);

@@ -1,0 +1,18 @@
+:root {
+  --ink: #101d37;
+  --muted: #475a73;
+  --surface: #fff;
+  --line: #dce5f1;
+  --accent: #1456dc;
+  --accent-hover: #1144b7;
+  --accent-text: #144cad;
+  --accent-soft: #eaf3ff;
+  --accent-light: #f8fbff;
+  --accent-border: #c8daf3;
+  --control-border: #8999b2;
+  --placeholder: #667589;
+  --disabled: #364967;
+  --invalid: #b61d33;
+  --error: #aa132e;
+  --focus: var(--accent);
+}

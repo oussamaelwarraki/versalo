@@ -1,0 +1,7 @@
+:root {
+  --shadow-button: 0 4px 10px #1252bb24;
+  --shadow-panel: 0 12px 32px #183a7110, 0 2px 6px #183a7108;
+  --shadow-card: 0 8px 22px #153f8f09;
+  --shadow-switch: 0 4px 20px #163b770f;
+  --shadow-store: 0 20px 46px #204d9124, 0 3px 6px #204d910c;
+}

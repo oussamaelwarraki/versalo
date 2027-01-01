@@ -1,4 +1,6 @@
 ---
+import Button from "./ui/Button.astro";
+import TextField from "./ui/TextField.astro";
 import Icon from "./Icon.astro";
 import { plan } from "../content";
 const price = new Intl.NumberFormat("en-US", {
@@ -11,42 +13,40 @@ const price = new Intl.NumberFormat("en-US", {
 <form id="signup" aria-label="Demo signup" novalidate>
   <div class="price">
     <div class="tier">
-      <div class="symbol"><Icon name="bolt" /></div>
+      <div class="symbol">
+        <Icon name="bolt" />
+      </div>
       <strong>{plan.id[0].toUpperCase() + plan.id.slice(1)}</strong>
     </div>
-    <span><b>{price}</b>/month</span>
+    <span>
+      <b>{price}</b>/month
+    </span>
   </div>
   <div class="fields">
-    <div>
-      <label for="name">Name</label>
-      <input
-        disabled
-        required
-        autocomplete="name"
-        id="name"
-        placeholder="Your name"
-        aria-describedby="name-error"
-      />
-      <small id="name-error"></small>
-    </div>
-    <div>
-      <label for="email">Email</label>
-      <input
-        disabled
-        type="email"
-        required
-        autocomplete="email"
-        id="email"
-        placeholder="you@store.com"
-        aria-describedby="email-error"
-      />
-      <small id="email-error"></small>
-    </div>
+    <TextField
+      disabled
+      required
+      autocomplete="name"
+      id="name"
+      label="Name"
+      placeholder="Your name"
+    />
+    <TextField
+      disabled
+      required
+      autocomplete="email"
+      id="email"
+      label="Email"
+      type="email"
+      placeholder="you@store.com"
+    />
   </div>
-  <button disabled type="submit">
+  <Button type="submit" disabled>
     Get started <Icon name="arrow" />
-  </button>
-  <p role="status" tabindex="-1">Demo only. Use sample details. Nothing is sent.</p>
+  </Button>
+  <p role="status" tabindex="-1">
+    Demo only. Use sample details. Nothing is sent.
+  </p>
   <noscript>Please enable JavaScript to try the form.</noscript>
 </form>
 <script is:inline>
@@ -115,143 +115,93 @@ const price = new Intl.NumberFormat("en-US", {
     scroll-margin: 2rem;
     --inset: clamp(16px, 2vw, 24px);
     max-width: 510px;
-    margin-top: 26px;
+    margin: var(--space-xl) auto 0;
     padding: 0 var(--inset) 18px;
-    background: white;
-    border: 1px solid #c8daf3;
-    border-radius: 20px;
-    box-shadow: 0 12px 32px #183a7110, 0 2px 6px #183a7108;
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
   }
-  .price, .tier, .symbol {
+  .price,
+  .tier,
+  .symbol {
     display: flex;
     align-items: center;
   }
   .price {
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 17px var(--inset);
+    gap: var(--space-sm);
+    padding: 13px var(--inset);
     margin-inline: calc(-1 * var(--inset));
-    border-radius: 19px 19px 0 0;
+    border-radius: calc(var(--radius-panel) - 1px)
+      calc(var(--radius-panel) - 1px) 0 0;
     border-bottom: 1px solid var(--line);
-    background: linear-gradient(110deg, var(--sky), #f8fbff);
+    background: linear-gradient(
+      110deg,
+      var(--accent-soft),
+      var(--accent-light)
+    );
   }
   .tier {
-    gap: 10px;
-    font-size: 20px;
-    letter-spacing: -0.035em;
+    gap: 7px;
+    font-size: 18px;
+    letter-spacing: var(--tracking-title);
   }
   .symbol {
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 11px;
-    background: var(--blue);
-    color: white;
+    border-radius: var(--radius-control);
+    background: var(--accent);
+    color: var(--surface);
   }
   .price span {
-    font-size: 15px;
+    font-size: var(--text-small);
     color: var(--muted);
     white-space: nowrap;
   }
   .price b {
-    font-size: 30px;
+    font-size: 26px;
     color: var(--ink);
     letter-spacing: -0.05em;
     margin-right: 3px;
   }
   .fields {
     display: grid;
-    grid-template-columns: 4fr 5fr;
+    grid-template-columns: 1fr;
     gap: 14px;
-    margin: 21px 0 16px;
-  }
-  label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
-  }
-  input,
-  button {
-    border-radius: 11px;
-    width: 100%;
-    padding: 0 15px;
-    font: inherit;
-    min-height: 50px;
-  }
-  input {
-    border: 1px solid #8999b2;
-    background: white;
-    color: var(--ink);
-    min-width: 0;
-  }
-  .fields > div {
-    min-width: 0;
-  }
-  input::placeholder {
-    color: #667589;
-  }
-  input[aria-invalid="true"] {
-    border-color: #b61d33;
-  }
-  small {
-    color: #aa132e;
-    display: block;
-    margin-top: 5px;
-  }
-  small:empty {
-    display: none;
-  }
-  button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 0;
-    color: white;
-    font-weight: 650;
-    background: var(--blue);
-    box-shadow: 0 4px 10px #1252bb24;
-    cursor: pointer;
-    min-height: 54px;
-  }
-  button:hover {
-    background: #1144b7;
-  }
-  button:disabled {
-    background: #364967;
-    cursor: default;
+    margin: var(--space-lg) 0;
   }
   p {
-    font-size: 13px;
+    font-size: var(--text-caption);
     color: var(--muted);
     text-align: center;
     line-height: 1.5;
-    margin-top: 12px;
+    margin-top: var(--space-md);
   }
-  button:disabled + p {
-    font-weight: 600;
+  :global(button:disabled) + p {
+    font-weight: var(--weight-medium);
   }
-  @media (max-width: 930px) {
-    form {
-      margin: 24px auto 0;
-    }
-  }
-  @media (max-width: 520px) {
+  @media (width > 520px) {
     .price {
-      padding-block: 13px;
+      padding-block: 17px;
     }
     .price b {
-      font-size: 26px;
+      font-size: 30px;
     }
     .tier {
-      font-size: 18px;
-      gap: 7px;
+      gap: 10px;
+      font-size: var(--text-lead);
     }
     .fields {
-      grid-template-columns: 1fr;
-      margin-top: 16px;
+      grid-template-columns: 4fr 5fr;
+      margin-top: 21px;
+    }
+  }
+  @media (width > 930px) {
+    form {
+      margin: 26px 0 0;
     }
   }
 </style>

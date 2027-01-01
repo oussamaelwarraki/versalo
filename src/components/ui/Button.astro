@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"button">;
+const { type = "button", ...attrs } = Astro.props;
+---
+
+<button {type} {...attrs}>
+  <slot />
+</button>
+<style>
+  button {
+    border-radius: var(--radius-control);
+    width: 100%;
+    padding: 0 15px;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    color: var(--surface);
+    font-weight: 650;
+    background: var(--accent);
+    box-shadow: var(--shadow-button);
+    cursor: pointer;
+    min-height: 54px;
+  }
+  button:hover {
+    background: var(--accent-hover);
+  }
+  button:disabled {
+    background: var(--disabled);
+    cursor: default;
+  }
+</style>

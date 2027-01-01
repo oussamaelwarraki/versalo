@@ -1,0 +1,70 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  placeholder: string;
+  type?: "text" | "email";
+  autocomplete?: string;
+  disabled?: boolean;
+  required?: boolean;
+}
+const {
+  id,
+  label,
+  placeholder,
+  type = "text",
+  autocomplete,
+  disabled,
+  required,
+} = Astro.props;
+---
+
+<div>
+  <label for={id}>{label}</label>
+  <input
+    {id}
+    {type}
+    {autocomplete}
+    {placeholder}
+    {disabled}
+    {required}
+    aria-describedby={id + "-error"}
+  />
+  <small id={id + "-error"}></small>
+</div>
+<style>
+  label {
+    display: block;
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    margin-bottom: 7px;
+  }
+  input {
+    border-radius: var(--radius-control);
+    width: 100%;
+    padding: 0 15px;
+    font: inherit;
+    min-height: var(--control-height);
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    min-width: 0;
+  }
+  div {
+    min-width: 0;
+  }
+  input::placeholder {
+    color: var(--placeholder);
+  }
+  input[aria-invalid="true"] {
+    border-color: var(--invalid);
+  }
+  small {
+    color: var(--error);
+    display: block;
+    margin-top: 5px;
+  }
+  small:empty {
+    display: none;
+  }
+</style>
