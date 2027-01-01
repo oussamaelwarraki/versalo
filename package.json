@@ -9,7 +9,6 @@
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
     "release:build": "node scripts/require-origin.mjs && npm run check && npm test && npm run build && npm run verify",
-    "deploy": "npm run release:build && wrangler deploy",
     "verify": "node scripts/verify-build.mjs"
   },
   "dependencies": {
@@ -17,10 +16,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "typescript": "5.9.3",
-    "wrangler": "4.177.0"
-  },
-  "overrides": {
-    "ws": "8.23.4"
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
   }
 }
