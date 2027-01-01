@@ -46,7 +46,7 @@ const price = new Intl.NumberFormat("en-US", {
   <button disabled type="submit">
     Get started <Icon name="arrow" />
   </button>
-  <p role="status">Demo only. Use sample details. Nothing is sent.</p>
+  <p role="status" tabindex="-1">Demo only. Use sample details. Nothing is sent.</p>
   <noscript>Please enable JavaScript to try the form.</noscript>
 </form>
 <script is:inline>
@@ -94,6 +94,20 @@ const price = new Intl.NumberFormat("en-US", {
       input.disabled = false;
     });
     button.disabled = false;
+
+    // Keep native fragment navigation, including repeated visits to #signup.
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest('a[href="#signup"]') || event.defaultPrevented ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      requestAnimationFrame(() => {
+        const target = complete
+          ? form.querySelector('[role="status"]')
+          : inputs.find((input) => !input.validity.valid) ?? inputs[0];
+        form.scrollIntoView({ block: "center" });
+        target.focus({ preventScroll: true });
+      });
+    });
   }
 </script>
 <style>
