@@ -6,6 +6,6 @@ export default defineConfig({
   base: siteBase(process.env.SITE_BASE),
   trailingSlash: "always",
   output: "static",
-  build: { inlineStylesheets: "always" },
+  build: { inlineStylesheets: "auto" },
   devToolbar: { enabled: false },
 });

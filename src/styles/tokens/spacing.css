@@ -1,0 +1,14 @@
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --radius-control: 11px;
+  --radius-panel: 20px;
+  --radius-card: 22px;
+  --radius-pill: 32px;
+  --control-height: 50px;
+  --gutter: var(--space-lg);
+}

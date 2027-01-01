@@ -1,0 +1,9 @@
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+@media (width > 520px) {
+  .container {
+    width: min(1160px, 92%);
+  }
+}
