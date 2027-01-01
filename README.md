@@ -10,6 +10,10 @@ Use the Node version in `.node-version`. Run `npm ci` and `npm run dev`. The rou
 
 Run `npm run check`, `npm test`, `npm run build`, `npm run verify` and `npm run preview`. Switch languages with the arrow keys. Try blank fields, an invalid email, then valid sample values. Inspect `window.dataLayer` for one generate_lead event. Repeat on a fresh page using Enter. The form needs JavaScript. The preview works without it.
 
-## Static hosting
+## GitHub Pages
 
-Configure `SITE_ORIGIN` with the stable HTTPS production origin, without path or query. Use `npm run release:build` and serve only `dist/`. Local builds default to localhost. The included Wrangler configuration serves static assets on Cloudflare Workers. For an authorized release with Cloudflare credentials use `npm run deploy`. Check canonical and social links on the deployed URL.
+[View Versalo](https://oussamaelwarraki.github.io/versalo/)
+
+GitHub Actions runs the type check, unit tests, build, HTML checks and Chrome smoke tests on pull requests and main. Only a verified main build can deploy. Set the Pages source to GitHub Actions. No deployment token is needed.
+
+The workflow sets `SITE_ORIGIN` to the HTTPS origin and `SITE_BASE` to the repository path, including both slashes. For a local rehearsal use `SITE_ORIGIN=https://oussamaelwarraki.github.io SITE_BASE=/versalo/ npm run release:build` and serve `dist/` at that path. Run `node scripts/browser.mjs http://localhost:4321/versalo/` with Chrome installed and the preview running.

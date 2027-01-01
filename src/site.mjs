@@ -18,3 +18,10 @@ export function siteOrigin(value = "http://localhost:4321") {
   }
   return url.origin;
 }
+
+export function siteBase(value = "/") {
+  if (!/^\/(?:[a-zA-Z0-9_-]+\/)?$/.test(value)) {
+    throw new Error("Use / or a single repository path with trailing slash.");
+  }
+  return value;
+}
