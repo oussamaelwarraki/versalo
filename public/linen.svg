@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 310">
+<defs>
+ <linearGradient id="cloth" x2="1" y2=".18">
+  <stop stop-color="#749ebe"/><stop offset=".09" stop-color="#acd2ec"/><stop offset=".22" stop-color="#d2e8f9"/><stop offset=".31" stop-color="#aacfe9"/><stop offset=".42" stop-color="#bbdcf5"/><stop offset=".55" stop-color="#ecf7ff"/><stop offset=".72" stop-color="#b5d7f1"/><stop offset=".82" stop-color="#94bedf"/><stop offset=".92" stop-color="#badcf0"/><stop offset="1" stop-color="#79a1c5"/>
+ </linearGradient>
+ <pattern id="stripe" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#fff" stroke-width="1.9" opacity=".62"/><path d="M3 0v7" stroke="#40779e" opacity=".26"/><path d="M0 2h6M0 6h6" stroke="#fff" stroke-width=".6" opacity=".32"/></pattern>
+ <path id="body" d="M181 42 124 65Q115 68 110 86L83 159 136 179 148 152 139 270Q151 284 220 286 283 284 301 271L292 152 304 179 357 159 330 86Q325 68 316 65L259 42Z"/>
+ <g id="edge"><path fill="#5286af" opacity=".46" d="M123 68Q144 108 151 162L157 117 159 194 150 174 141 267 146 150 130 166 141 140Z"/><path d="m88 147 52 20M124 66Q142 107 148 152" stroke="#557fa0" fill="none"/><path d="m88 149 52 20M124 68Q140 107 146 150" stroke="#e7f4ff" fill="none"/></g>
+ <g id="collar"><path d="M181 43 159 75 189 107 219 64Z" fill="#5286aa" opacity=".45"/><path d="M183 36 159 71 188 99 216 66Q190 57 183 36Z" fill="url(#cloth)" stroke="#77a4c8"/><path d="M184 39 163 71 188 95 214 66" fill="none" stroke="#effaff"/></g>
+ <g id="button"><circle cy="1.2" r="3.6" fill="#799eb5"/><circle r="3.2" fill="#fffdf1"/><path d="M-1 0h2" stroke="#9c9992"/></g>
+</defs>
+<use href="#body" fill="url(#cloth)" stroke="#82aace"/>
+<use href="#body" fill="url(#stripe)"/>
+<use href="#edge"/><use href="#edge" transform="translate(440) scale(-1 1)"/>
+<path d="M182 37Q220 24 258 37L261 55 220 97 179 55Z" fill="#6595ba"/>
+<path d="M182 37Q220 25 258 37L256 48Q220 39 184 48Z" fill="#a2c5df"/>
+<rect x="208" y="45" width="24" height="11" rx="1" fill="#fffef6"/>
+<path d="M213 50h14m-10 2h6" stroke="#829cb4"/>
+<path d="M205 63 214 91V285H226V91L235 63 220 82Z" fill="#daedfc" stroke="#81abcf"/>
+<use href="#collar"/><use href="#collar" transform="translate(440) scale(-1 1)"/>
+<path d="M239 117h42v46l-21 9-21-9Z" fill="#9ec9e4" stroke="#779bbc"/>
+<path d="M239 117h42v46l-21 9-21-9Z" fill="url(#stripe)"/>
+<path d="M239 123h42M140 265Q204 296 300 265" fill="none" stroke="#f7fcff"/>
+<use href="#button" x="220" y="98"/><use href="#button" x="220" y="139"/><use href="#button" x="220" y="180"/><use href="#button" x="220" y="221"/><use href="#button" x="220" y="262"/>
+</svg>

@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import { title, emphasis, description } from "../content";
+import SignupForm from "../components/SignupForm.astro";
+import StorePreview from "../components/StorePreview.astro";
+import Benefits from "../components/Benefits.astro";
+import Icon from "../components/Icon.astro";
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("social.png", canonical)} />
+    <meta
+      property="og:image:alt"
+      content="Versalo storefront preview with a striped linen shirt in English and French"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </head>
+  <body>
+    <header>
+      <img width="37" height="37" alt="" src="/mark.svg" />
+      Versalo
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="pitch">
+            <div class="tag">
+              <Icon name="globe" />
+              For Shopify stores
+            </div>
+            <h1>Sell in{" "}<span>{emphasis}</span>{" "}by Friday</h1>
+            <p>{description}</p>
+          </div>
+          <SignupForm />
+        </div>
+        <StorePreview />
+      </div>
+      <Benefits />
+    </main>
+    <footer>
+      © Versalo <a href="#signup">Back to signup ↑</a>
+    </footer>
+  </body>
+</html>

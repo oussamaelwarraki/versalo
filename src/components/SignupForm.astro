@@ -1,0 +1,209 @@
+---
+import Icon from "./Icon.astro";
+import { plan } from "../content";
+const price = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: plan.currency,
+  maximumFractionDigits: 0,
+}).format(plan.price);
+---
+
+<form id="signup" data-plan={plan.id} aria-label="Demo signup" novalidate>
+  <div class="price">
+    <strong>{plan.id[0].toUpperCase() + plan.id.slice(1)}</strong>
+    <span>{price}/month</span>
+  </div>
+  <div class="fields">
+    <div>
+      <label for="name">Name</label>
+      <input
+        disabled
+        required
+        autocomplete="name"
+        id="name"
+        placeholder="Your name"
+        aria-describedby="name-error"
+      />
+      <small id="name-error"></small>
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input
+        disabled
+        type="email"
+        required
+        autocomplete="email"
+        id="email"
+        placeholder="you@store.com"
+        aria-describedby="email-error"
+      />
+      <small id="email-error"></small>
+    </div>
+  </div>
+  <button disabled type="submit">
+    Get started <Icon name="arrow" />
+  </button>
+  <p role="status">Demo only. Use sample details. Nothing is sent.</p>
+  <noscript>Please enable JavaScript to try the form.</noscript>
+</form>
+<script>
+  declare global {
+    interface Window {
+      dataLayer?: unknown[];
+    }
+  }
+  const form = document.querySelector<HTMLFormElement>("#signup")!;
+  const inputs = [...form.querySelectorAll("input")];
+  const button = form.querySelector("button")!;
+  let complete = false;
+  function setError(input: HTMLInputElement, message: string) {
+    document.getElementById(input.id + "-error")!.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (complete) return;
+    for (const field of inputs) {
+      field.value = field.value.trim();
+      setError(
+        field,
+        field.validity.valid
+          ? ""
+          : field.type === "email"
+            ? "Enter a valid email address."
+            : "Enter your name.",
+      );
+    }
+    const firstInvalid = inputs.find((field) => !field.validity.valid);
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+    complete = true;
+    button.disabled = true;
+    inputs.forEach((input) => (input.readOnly = true));
+    button.textContent = "Completed";
+    form.querySelector("[role=status]")!.textContent =
+      "Success! Demo signup complete. No data was sent.";
+    if (window.dataLayer === undefined) window.dataLayer = [];
+    if (Array.isArray(window.dataLayer))
+      window.dataLayer.push({
+        event: "generate_lead",
+        plan: form.dataset.plan,
+      });
+  });
+  inputs.forEach((input) => {
+    input.addEventListener("input", () => setError(input, ""));
+    input.disabled = false;
+  });
+  button.disabled = false;
+</script>
+<style>
+  form {
+    scroll-margin: 2rem;
+    max-width: 490px;
+    margin-top: 28px;
+  }
+  .price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    letter-spacing: -0.035em;
+    font-weight: 650;
+  }
+  strong {
+    font-size: 14px;
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 6px 11px;
+    background: var(--sky);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: 14px;
+    margin: 21px 0 16px;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  input,
+  button {
+    border-radius: 11px;
+    width: 100%;
+    padding: 0 15px;
+    font: inherit;
+    min-height: 50px;
+  }
+  input {
+    border: 1px solid #8999b2;
+    background: white;
+    color: var(--ink);
+    min-width: 0;
+  }
+  .fields > div {
+    min-width: 0;
+  }
+  input::placeholder {
+    color: #667589;
+  }
+  input[aria-invalid="true"] {
+    border-color: #b61d33;
+  }
+  small {
+    color: #aa132e;
+    display: block;
+    margin-top: 5px;
+  }
+  small:empty {
+    display: none;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    color: white;
+    font-weight: 650;
+    background: var(--blue);
+    box-shadow: 0 4px 10px #1252bb24;
+    cursor: pointer;
+    min-height: 54px;
+  }
+  button:hover {
+    background: #1144b7;
+  }
+  button:disabled {
+    background: #364967;
+    cursor: default;
+  }
+  p {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+  button:disabled + p {
+    font-weight: 600;
+  }
+  @media (max-width: 930px) {
+    form {
+      margin: 24px auto 0;
+    }
+    .price {
+      justify-content: center;
+    }
+  }
+  @media (max-width: 520px) {
+    .fields {
+      grid-template-columns: 1fr;
+      margin-top: 16px;
+    }
+  }
+</style>
